@@ -1,3 +1,5 @@
+> **Note:** the group question does not use the parts of this report about unemployment, high-tech employment (HTEC) or the internet-use and broadband (`isoc`) files.
+
 # Group-data independent verification
 
 Data read-only from `Data_for_new_question` and `moughit's work`. Source values read from the untouched SDMX originals / raw files; keys from `data/keys`. Missing = empty string only. Raw files are referred to by their current names (see check 10b).

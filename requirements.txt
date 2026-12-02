@@ -1,0 +1,19 @@
+# Versions used to run the script and the notebook (Python 3.14.7)
+# Preparation script
+pandas==3.1.1
+numpy==2.5.2
+openpyxl==3.1.5
+requests==2.34.2
+urllib3==2.7.0
+# Statistics notebook
+matplotlib==3.11.2
+scipy==1.18.1
+statsmodels==0.15.0
+# Running the notebook
+ipython==9.17.1
+ipykernel==7.3.0
+jupyter_client==8.10.0
+jupyter_core==5.9.1
+nbclient==0.11.0
+nbconvert==7.17.2
+nbformat==5.11.1

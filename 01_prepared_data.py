@@ -4,9 +4,9 @@
 
 PURPOSE
     Prepare the data up to the point where the statistics start (the notebook
-    stats_analysis.ipynb begins by loading the master table).
+    notebooks/02_stats_analysis.ipynb begins by loading the master table).
 
-WHERE THE CODE COMES FROM (see 01_classification_report.md)
+WHERE THE CODE COMES FROM (see docs/group_question/01_classification_report.md)
     The download and reshaping steps are original code (marked ORIGINAL). The
     mapping to the 240 units, the region keys and the master table had no saved
     code, so they were written again. Every function written again carries the
@@ -17,17 +17,17 @@ WHERE THE CODE COMES FROM (see 01_classification_report.md)
     as a reference for rules and file layouts.
 
 INPUTS (relative to the folder that holds this script; downloaded only if missing)
-    Data_for_new_question/data/data_raw/originals/lfst_r_lfe2emprt_sdmx.csv
+    data/raw/lfst_r_lfe2emprt_sdmx.csv
         Eurostat employment rates
-    Data_for_new_question/data/data_raw/demo_r_pjangroup.csv
+    data/raw/demo_r_pjangroup.csv
         Eurostat population on 1 January
-    Data_for_new_question/data/data_raw/nama_10r_2gdp.csv
+    data/raw/nama_10r_2gdp.csv
         Eurostat regional GDP
-    Data_for_new_question/data/nuts_correspondence/NUTS2016-NUTS2021.xlsx
-    Data_for_new_question/data/nuts_correspondence/NUTS2021-NUTS2024.xlsx
+    data/nuts_correspondence/NUTS2016-NUTS2021.xlsx
+    data/nuts_correspondence/NUTS2021-NUTS2024.xlsx
         Eurostat tables of region codes in the different NUTS versions
 
-OUTPUTS (all in 01_prepared_output/; existing project files are never written to)
+OUTPUTS (all in 01_prepared_output/; nothing under data/ is ever written to)
     lfst_r_lfe2emprt.csv                         cleaned employment table
     keys/nuts2_2021_eu27_region_list.csv         242 regions, 240 analysis units
     keys/crosswalk_nuts2016_to_2021.csv
@@ -58,13 +58,13 @@ from urllib3.util.retry import Retry
 # All locations are worked out from where this script sits, so the project folder
 # can be copied to another computer without editing anything.
 BASE = Path(__file__).resolve().parent
-DATA = BASE / "Data_for_new_question" / "data"
-RAW = DATA / "data_raw"
+DATA = BASE / "data"
+RAW = DATA / "raw"
 WORKBOOKS = DATA / "nuts_correspondence"
 OUT = BASE / "01_prepared_output"
 DOWNLOADS = OUT / "downloaded_raw"          # used only when an input is missing
 
-EMP_FILE = RAW / "originals" / "lfst_r_lfe2emprt_sdmx.csv"
+EMP_FILE = RAW / "lfst_r_lfe2emprt_sdmx.csv"
 POP_FILE = RAW / "demo_r_pjangroup.csv"
 GDP_FILE = RAW / "nama_10r_2gdp.csv"
 BOOK_2016 = "NUTS2016-NUTS2021.xlsx"
@@ -166,7 +166,7 @@ def read_as_text(path):
 def download_file(url, dest):
     """Save a large file exactly as delivered, retrying short failures.
 
-    ORIGINAL logic from Data_for_new_question/scripts/download_eurostat.py.
+    ORIGINAL logic from download_eurostat.py (earlier project script, not in this repository).
     """
     session = requests.Session()
     retry = Retry(total=5, connect=5, read=5, status=5, backoff_factor=2,
@@ -190,7 +190,7 @@ def download_employment(dest):
     """Download the employment table and make sure it really is the table.
 
     Why: an error page can arrive instead of data.
-    ORIGINAL logic from Data_for_new_question/scripts/download_eurostat.py.
+    ORIGINAL logic from download_eurostat.py (earlier project script, not in this repository).
     """
     download_file(EMP_URL, dest)
     with open(dest, "rb") as handle:
@@ -310,7 +310,7 @@ def clean_employment(raw):
     values stay empty.
 
     ORIGINAL logic from download_eurostat.py; leaving out the empty
-    confidentiality column follows docs/download_log_3.md.
+    confidentiality column follows docs/group_question/download_log_3.md.
     """
     table = raw.drop(columns=[c for c in ("DATAFLOW", "LAST UPDATE") if c in raw.columns])
     table = table.rename(columns={"TIME_PERIOD": "time", "OBS_VALUE": "value",

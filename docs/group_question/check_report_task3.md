@@ -1,6 +1,6 @@
 # Task 3 independent verification
 
-Run from `D:\D Drive\Nova Final Thesis-Project\project csv's and dataset\claudecode`. Data read-only from `D:\D Drive\Nova Final Thesis-Project\project csv's and dataset\Data_for_new_question`. Missing = empty string only.
+Run from `claudecode`. Data read-only from `Data_for_new_question`. Missing = empty string only.
 
 | ID | expected | found | result |
 |---|---|---|---|

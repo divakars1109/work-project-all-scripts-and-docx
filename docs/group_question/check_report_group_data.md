@@ -1,6 +1,6 @@
 # Group-data independent verification
 
-Data read-only from `D:\D Drive\Nova Final Thesis-Project\project csv's and dataset\Data_for_new_question` and `D:\D Drive\Nova Final Thesis-Project\project csv's and dataset\moughit's work`. Source values read from the untouched SDMX originals / raw files; keys from `data/keys`. Missing = empty string only. Raw files are referred to by their current names (see check 10b).
+Data read-only from `Data_for_new_question` and `moughit's work`. Source values read from the untouched SDMX originals / raw files; keys from `data/keys`. Missing = empty string only. Raw files are referred to by their current names (see check 10b).
 
 File-tree digest (SHA-256 over 46 files, data + X folder + scripts + docs excluding this script and report): `514ff77814a3b6b5a9d1b4003191a9ae2d7e102b8ceb1a81bd44b350f81e2cb4`
 
